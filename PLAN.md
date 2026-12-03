@@ -9,8 +9,8 @@ answers show feedback. Mindfield is the umbrella; it will hold several games.
 
 | Piece | Where | Role |
 |---|---|---|
-| Website (TV page, student page, art) | GitHub Pages, deployed from `site/` | Static files only |
-| Room relay | Cloudflare Worker + Durable Object (one per game room), in `worker/` | Holds WebSocket connections for TV and devices; join codes; short-lived backup snapshot so a refresh doesn't end a game |
+| Website (TV page, student page, art) | GitHub Pages (https://fractalated.github.io/mindfield/), deployed from `site/` | Static files only |
+| Room relay | Cloudflare Worker `mindfield` (https://mindfield.fractalated.workers.dev) + Durable Object (one per game room), in `worker/` | Holds WebSocket connections for TV and devices; join codes; short-lived backup snapshot so a refresh doesn't end a game |
 | Game logic ("referee") | Teacher's browser on the TV | Holds questions and answer key, judges answers, runs the game |
 | Student device | Browser | Thin controller: question, choices, feedback, movement controls |
 
@@ -35,10 +35,12 @@ answers show feedback. Mindfield is the umbrella; it will hold several games.
   chase burst powered by how you did.
 - **Question types:** multiple choice and true/false.
 - **Games (first two):**
-  - Race — timer-based end; furthest ahead wins. Correct = forward,
-    streak = boost, wrong = feedback (acts as a stall).
-  - Tag — two auto-balanced teams in an arena; correct answers charge energy
-    for steering/dashing; tagged players answer questions to re-enter.
+  - **Recall Rally** (race) — timer-based end; furthest ahead wins.
+    Correct = forward, streak = boost, wrong = feedback (acts as a stall).
+  - **Brain Freeze** (team tag) — two auto-balanced teams in an arena;
+    correct answers charge energy for steering/dashing; tagged players are
+    "frozen" and answer questions to thaw out and re-enter.
+- **Future game name ideas:** Capture the Fact, Mind the Gap, Memory Lane.
 - **Defaults (not yet confirmed by Scott):** auto-balanced teams; reports are
   per game only; question sets via spreadsheet template; sized for ~35 players.
 
@@ -49,8 +51,8 @@ answers show feedback. Mindfield is the umbrella; it will hold several games.
 2. Quiz core — join, private names + nicknames, questions, feedback,
    leaderboard, both pacing modes.
 3. Reports — teacher CSV, student share, optional roster.
-4. Race game.
-5. Tag game.
+4. Recall Rally (race).
+5. Brain Freeze (team tag).
 6. Polish — question editor, reconnects, removing players, sound.
 
 ## Cost
