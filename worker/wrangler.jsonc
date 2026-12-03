@@ -1,0 +1,6 @@
+{
+  // Mindfield room relay. Durable Objects get added in the network-test phase.
+  "name": "mindfield",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01"
+}
